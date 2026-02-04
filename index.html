@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatVerse - Premium Drum Kits & Beats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🎵</span>
+                <span class="logo-text">BeatVerse</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#beats">Beats</a>
+                <a href="#drums">Drum Kits</a>
+                <a href="#samples">Samples</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="cart-btn">
+                    Cart (<span class="cart-count">0</span>)
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">🔥 NEW RELEASE</div>
+            <h1 class="hero-title">© ANOMALY <span class="bracket">[ DRUMKIT ]</span></h1>
+            <p class="hero-subtitle">otherworldly organica / imperfect perfections / controlled chaos</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">250+</span>
+                    <span class="stat-label">Sounds</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">270</span>
+                    <span class="stat-label">WAVs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">166MB</span>
+                    <span class="stat-label">Size</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="scrollToProducts()">Explore Catalog</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="sound-wave-container">
+                <div class="sound-wave"></div>
+                <div class="sound-wave"></div>
+                <div class="sound-wave"></div>
+                <div class="sound-wave"></div>
+                <div class="sound-wave"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div class="product-modal" id="productModal">
+        <div class="modal-overlay" onclick="closeProductModal()"></div>
+        <div class="modal-content">
+            <button class="close-modal-btn" onclick="closeProductModal()">×</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Product details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section id="products-section" class="products-section">
+        <div class="section-header">
+            <h2 class="section-title">Featured Drum Kits & Beats</h2>
+            <p class="section-subtitle">Premium sounds crafted by top producers</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product Card 1 -->
+            <div class="product-card" data-product-id="1" onclick="showProductDetails(1)">
+                <div class="product-badge">HOT</div>
+                <div class="product-image">
+                    <div class="product-visual">ANOMALY</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">© ANOMALY [DRUMKIT]</h3>
+                    <p class="product-description">Otherworldly organica / imperfect perfections</p>
+                    <div class="product-stats">
+                        <span class="stat-badge">250+ Sounds</span>
+                        <span class="stat-badge">270 WAVs</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$29.99</div>
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(1, 'ANOMALY Drum Kit', 29.99)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card" data-product-id="2" onclick="showProductDetails(2)">
+                <div class="product-badge">NEW</div>
+                <div class="product-image">
+                    <div class="product-visual">DARK</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Dark Trap Essentials</h3>
+                    <p class="product-description">Heavy 808s and dark melodies</p>
+                    <div class="product-stats">
+                        <span class="stat-badge">180+ Sounds</span>
+                        <span class="stat-badge">200 WAVs</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$24.99</div>
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(2, 'Dark Trap Essentials', 24.99)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card" data-product-id="3" onclick="showProductDetails(3)">
+                <div class="product-image">
+                    <div class="product-visual">LO-FI</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Lo-Fi Dreams Collection</h3>
+                    <p class="product-description">Chill vibes and smooth beats</p>
+                    <div class="product-stats">
+                        <span class="stat-badge">150+ Sounds</span>
+                        <span class="stat-badge">175 WAVs</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$19.99</div>
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(3, 'Lo-Fi Dreams Collection', 19.99)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="product-card" data-product-id="4" onclick="showProductDetails(4)">
+                <div class="product-badge">PREMIUM</div>
+                <div class="product-image">
+                    <div class="product-visual">HIP-HOP</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Hip-Hop Master Pack</h3>
+                    <p class="product-description">Classic boom bap and modern trap</p>
+                    <div class="product-stats">
+                        <span class="stat-badge">300+ Sounds</span>
+                        <span class="stat-badge">350 WAVs</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$39.99</div>
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(4, 'Hip-Hop Master Pack', 39.99)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 5 -->
+            <div class="product-card" data-product-id="5" onclick="showProductDetails(5)">
+                <div class="product-image">
+                    <div class="product-visual">EDM</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">EDM Banger Kit</h3>
+                    <p class="product-description">High energy drops and synths</p>
+                    <div class="product-stats">
+                        <span class="stat-badge">220+ Sounds</span>
+                        <span class="stat-badge">250 WAVs</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$27.99</div>
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(5, 'EDM Banger Kit', 27.99)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 6 -->
+            <div class="product-card" data-product-id="6" onclick="showProductDetails(6)">
+                <div class="product-badge">POPULAR</div>
+                <div class="product-image">
+                    <div class="product-visual">R&B</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">R&B Smooth Beats</h3>
+                    <p class="product-description">Soulful melodies and grooves</p>
+                    <div class="product-stats">
+                        <span class="stat-badge">190+ Sounds</span>
+                        <span class="stat-badge">210 WAVs</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">$22.99</div>
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(6, 'R&B Smooth Beats', 22.99)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-overlay" onclick="closeCart()"></div>
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2>🛒 Your Cart</h2>
+                <button class="close-cart-btn" onclick="closeCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <p>Your cart is empty</p>
+                    <p class="empty-cart-hint">Add some beats to get started!</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span class="total-label">Total:</span>
+                    <span class="total-amount" id="cartTotal">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">💳 Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BeatVerse</h3>
+                <p>Premium beats and drum kits for producers worldwide</p>
+                <div class="social-links">
+                    <a href="#">🎵</a>
+                    <a href="#">📱</a>
+                    <a href="#">🎧</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <a href="#beats">Drum Kits</a>
+                <a href="#samples">Samples</a>
+                <a href="#loops">Loops</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Contact</a>
+                <a href="#">License</a>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Get the latest beats and exclusive offers</p>
+                <input type="email" placeholder="Your email" class="newsletter-input">
+                <button class="newsletter-btn">Subscribe</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BeatVerse. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
